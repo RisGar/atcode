@@ -18,7 +18,14 @@
 
           src = ./.;
 
-          cargoHash = "sha256-esGICTF10uCsRQqAc6tm4gkg9/3H8phDpkgNB+XrO+4=";
+          cargoLock = {
+            lockFile = ./Cargo.lock;
+          };
+
+          # nixpkgs' cargo setup hook points libsqlite3-sys at the system sqlite via pkg-config
+          nativeBuildInputs = [ pkgs.pkg-config ];
+
+          buildInputs = [ pkgs.sqlite ];
 
           meta = {
             description = "Coding time tracker that publishes data to an ATproto PDS";
@@ -29,10 +36,14 @@
       });
 
       devShells = forAllSystems (pkgs: {
-        default = pkgs.mkShellNoCC {
+        default = pkgs.mkShell {
           packages = with pkgs; [
             cargo
+            pkg-config
             rustc
+            rustfmt
+            rust-analyzer
+            sqlite
           ];
         };
       });

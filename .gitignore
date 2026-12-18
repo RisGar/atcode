@@ -1,8 +1,5 @@
 **/.DS_Store
 .direnv/
 .envrc
-
-
-# Added by cargo
-
 /target
+.reasonix/
