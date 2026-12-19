@@ -36,7 +36,7 @@ fn aggregate_heartbeats(conn: &mut Connection, idle_timeout: i64) -> Result<usiz
             "SELECT id, timestamp, lang, project
                   FROM heartbeats
                   WHERE synced = 0
-                  ORDER BY ts ASC, id ASC",
+                  ORDER BY timestamp ASC, id ASC",
         )?;
 
         stmt.query_map([], |row| {
@@ -86,13 +86,14 @@ fn aggregate_heartbeats(conn: &mut Connection, idle_timeout: i64) -> Result<usiz
         // prepare a sqlite statement which will insert or update properly: https://sqlite.org/lang_upsert.html
         let mut upsert = tx.prepare(
             "INSERT INTO daily_summaries
-                    (day, lang, project, duration_seconds, heartbeat_count, last_ts, rkey)
+                    (day, lang, project, duration_seconds, heartbeat_count, last_ts, rkey, pds_dirty)
                   VALUES
-                    (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+                    (?1, ?2, ?3, ?4, ?5, ?6, ?7, 1)
                   ON CONFLICT(day, lang, project) DO UPDATE SET
-                    duration_seconds = duration_seconds + excluded.duration_seconds
-                    heartbeat_count = heartbeat_count + excluded.heartbeat_count
-                    last_ts = MAX(last_ts, excluded.last_ts)",
+                    duration_seconds = duration_seconds + excluded.duration_seconds,
+                    heartbeat_count  = heartbeat_count + excluded.heartbeat_count,
+                    last_ts          = MAX(last_ts, excluded.last_ts),
+                    pds_dirty        = 1",
         )?;
 
         for hb in &unsynced {
@@ -166,7 +167,7 @@ fn sync_dirty_summaries(conn: &mut Connection) -> Result<usize, Box<dyn Error>> 
     // todo!("query all pds_dirty summaries");
     // todo!("authenticate with app password");
     // todo!("sync to PDS with deterministic rkey to prevent duplicates");
-    // todo!("set pds_dirty=1 on success");
+    // todo!("set pds_pushed=1 on success");
 
     Ok(0)
 }
@@ -176,13 +177,13 @@ pub fn sync(state_dir: PathBuf, idle_timeout: i64, dry_run: bool) -> Result<(), 
 
     let mut conn = database::open(&state_dir.join("db.sqlite"))?;
 
-    let _ = aggregate_heartbeats(&mut conn, idle_timeout);
+    let _ = aggregate_heartbeats(&mut conn, idle_timeout)?;
 
     if dry_run {
         return Ok(());
     }
 
-    let _ = sync_dirty_summaries(&mut conn);
+    let _ = sync_dirty_summaries(&mut conn)?;
 
     Ok(())
 }
