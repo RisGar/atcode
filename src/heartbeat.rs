@@ -12,5 +12,7 @@ pub fn heartbeat(state_dir: PathBuf, lang: &str, project: &str) -> Result<(), Bo
         (lang, project),
     )?;
 
+    log::debug!("inserted heartbeat for {} in {}", lang, project);
+
     Ok(())
 }
