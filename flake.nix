@@ -33,6 +33,7 @@
             license = pkgs.lib.licenses.eupl12;
           };
         });
+        nvimPlugin = pkgs.callPackage ./plugins/nvim { };
       });
 
       devShells = forAllSystems (pkgs: {
@@ -44,6 +45,7 @@
             rustfmt
             rust-analyzer
             sqlite
+            nodejs_24
           ];
         };
       });

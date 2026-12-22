@@ -12,7 +12,7 @@ log into your atproto PDS with `atcode login --handle <alice.bsky.social>` and a
 
 ## how it works
 
-your editor (e.g. neovim with [atcode.nvim](https://tangled.org/did:plc:b7yw7qygewp5nvakcpb6jygn)) sends heartbeats for every edit action where it announces the lang and project it is currently working in.
+your editor (e.g. neovim with [atcode.nvim](./plugins/nvim/)) sends heartbeats for every edit action where it announces the lang and project it is currently working in.
 
 atproto collects these heartbeats in its database.
 
