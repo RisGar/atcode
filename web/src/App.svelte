@@ -52,7 +52,7 @@
 
   const collection = "org.rishab.atcode.dailySummary";
 
-  let handle = $state("rishab-garg.de");
+  let handle = $state("");
   let summaries = $state<DailySummary[]>([]);
   let loading = $state(false);
   let error = $state("");
@@ -190,9 +190,11 @@
   const maxProjectSeconds = $derived(Math.max(1, ...projectStats.map((stat) => stat.seconds)));
 
   onMount(() => {
-    const queryHandle = new URLSearchParams(window.location.search).get("handle");
-    if (queryHandle) handle = queryHandle.trim();
-    void loadSummaries();
+    const queryHandle = new URLSearchParams(window.location.search).get("handle")?.trim();
+    if (queryHandle) {
+      handle = queryHandle;
+      void loadSummaries();
+    }
   });
 </script>
 
