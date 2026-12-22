@@ -1,0 +1,31 @@
+when:
+  - event: push
+    branch: main
+
+engine: microvm
+image: nixos
+
+dependencies:
+  - nodejs_24
+
+environment:
+  SITE_PATH: "web/dist"
+  SITE_NAME: "atcode.rishab.org"
+  WISP_HANDLE: "rishab-garg.de"
+
+steps:
+  - name: build
+    command: |
+      export PATH="$HOME/.nix-profile/bin:$PATH"
+      cd web
+      npm ci
+      npm run build
+  - name: deploy
+    command: |
+      npm install --global --prefix "$HOME/.local" wispctl@2.1.2
+      export PATH="$HOME/.local/bin:$PATH"
+      wispctl deploy "$WISP_HANDLE" \
+        --path "$SITE_PATH" \
+        --site "$SITE_NAME" \
+        --password "$WISP_APP_PASSWORD" \
+        --yes
