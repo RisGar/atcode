@@ -4,6 +4,7 @@ local defaults = {
     bin = "atcode",
     throttle_ms = 30000,
     root_markers = { ".git", ".jj", "flake.nix" },
+    ignore_files = { ".atcodeignore" },
 }
 
 ---@return table plugin config
@@ -23,7 +24,7 @@ local function get_project_name(markers)
 end
 
 ---@return boolean whether the current buffer should be ignored for a heartbeat
-local function should_ignore_buffer()
+local function should_ignore_buffer(ignore_files)
     if
         vim.fn.reg_executing() ~= "" -- macro is executing
         or vim.bo.buftype ~= "" -- non-file
@@ -31,6 +32,7 @@ local function should_ignore_buffer()
         or vim.api.nvim_buf_get_name(0) == "" -- empty filetypes
         or not vim.bo.modifiable -- non-modifiable
         or vim.bo.readonly -- read-only
+        or vim.fs.root(0, ignore_files) ~= nil
     then
         return true
     end
@@ -47,7 +49,7 @@ function M.send_heartbeat()
         return
     end
 
-    if should_ignore_buffer() then
+    if should_ignore_buffer(cfg.ignore_files) then
         return
     end
 
