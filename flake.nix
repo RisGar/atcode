@@ -34,6 +34,7 @@
           };
         });
         nvimPlugin = pkgs.callPackage ./plugins/nvim { };
+        web = pkgs.callPackage ./web { };
       });
 
       devShells = forAllSystems (pkgs: {
@@ -47,6 +48,13 @@
             sqlite
             nodejs_24
           ];
+          nativeBuildInputs = [ pkgs.importNpmLock.hooks.linkNodeModulesHook ];
+
+          npmRoot = "./web";
+          npmDeps = pkgs.importNpmLock.buildNodeModules {
+            npmRoot = ./web;
+            nodejs = pkgs.nodejs_24;
+          };
         };
       });
     };
