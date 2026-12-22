@@ -31,7 +31,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     match &cli.command {
         Command::Beat(args) => {
-            heartbeat::heartbeat(state_dir, &args.lang, &args.project, args.is_write)
+            heartbeat::heartbeat(state_dir, &args.lang, &args.project)
         }
         Command::Sync(args) => sync::sync(state_dir, args.idle_timeout, args.dry_run),
         Command::Login(args) => login::login(state_dir, &args.handle),

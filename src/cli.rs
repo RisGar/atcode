@@ -30,10 +30,6 @@ pub struct BeatArgs {
     /// project name
     #[arg(long)]
     pub project: String,
-
-    // whether this was force pushed by a write action
-    #[arg(long)]
-    pub is_write: bool,
 }
 
 #[derive(Debug, Args)]
