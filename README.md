@@ -23,7 +23,6 @@ atproto then uses [jacquard](https://tangled.org/did:plc:6yayrzsaxqf2s6yw5i4rfyc
 ## todo
 
 - [ ] restrict `auth.json` permissions (0600)
-- [ ] prevent overlapping sync runs with a lock file
 - [ ] make exit sync reliable (wait or use timer/cron)
 - [ ] isolate per-day failures so one bad record cannot block sync
 - [ ] prune old heartbeats and summaries
