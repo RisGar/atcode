@@ -196,6 +196,10 @@
       void loadSummaries();
     }
   });
+
+  import { LANGUAGE_COLOURS, LANGUAGE_COLOUR_FALLBACK } from "$lib/language-colors";
+  const languageColour = (name: string) =>
+    LANGUAGE_COLOURS[name] ?? LANGUAGE_COLOURS[name.toLowerCase()] ?? LANGUAGE_COLOUR_FALLBACK;
 </script>
 
 <svelte:head>
@@ -338,7 +342,10 @@
                 <div class="bg-muted h-2 overflow-hidden rounded-full">
                   <div
                     class="bg-primary h-full rounded-full"
-                    style="width: {Math.max(4, (stat.seconds / maxLanguageSeconds) * 100)}%"
+                    style="width: {Math.max(
+                      4,
+                      (stat.seconds / maxLanguageSeconds) * 100,
+                    )}%; background-color: {languageColour(stat.name)}"
                   ></div>
                 </div>
               </div>
