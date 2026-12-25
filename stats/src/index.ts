@@ -1,39 +1,10 @@
-/// <reference path="../worker-configuration.d.ts" />
-
 import { LANGUAGE_COLOURS } from "./language-colors";
+import type { AtprotoIdentity, DailySummary, ListRecordsResponse, Stats } from "./types";
 
 const COLLECTION = "org.rishab.atcode.dailySummary";
 const MAX_PAGES = 45;
 const CACHE_SECONDS = 300;
 const SVG_HEADERS = { "content-type": "image/svg+xml; charset=utf-8" };
-
-interface AtprotoIdentity {
-  did?: string;
-  pds?: string;
-}
-
-interface DailySummaryEntry {
-  lang?: string;
-  durationSeconds?: number;
-}
-
-interface DailySummary {
-  day?: string;
-  entries?: DailySummaryEntry[];
-}
-
-interface ListRecordsResponse {
-  records?: { value?: DailySummary }[];
-  cursor?: string;
-}
-
-interface Stats {
-  totalSeconds: number;
-  activeDays: number;
-  entries: number;
-  lastDay: string;
-  languages: [string, number][];
-}
 
 export default {
   async fetch(request: Request, _env: Env, ctx: ExecutionContext): Promise<Response> {
