@@ -1,18 +1,37 @@
-import path from "path";
+import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "vite";
+import { defineConfig } from "vite-plus";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 
 // https://vite.dev/config/
-export default defineConfig({
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: "serve",
+export default defineConfig(({ mode }) => ({
+  fmt: {
+    ignorePatterns: [],
   },
+  lint: {
+    rules: {
+      "vite-plus/prefer-vite-plus-imports": "error",
+      "vite-plus/vitest-matcher-types": "error",
+    },
+    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
+    options: { typeAware: true, typeCheck: true },
+  },
+  // devtools needs ports, skip under vitest
+  devtools:
+    mode === "test"
+      ? undefined
+      : {
+          // Remove this `apply` property to enable devtools for build as well
+          apply: "serve",
+        },
   plugins: [svelte(), tailwindcss()],
   resolve: {
     alias: {
       $lib: path.resolve("./src/lib"),
     },
   },
-});
+  test: {
+    include: ["src/**/*.test.ts"],
+    environment: "node",
+  },
+}));

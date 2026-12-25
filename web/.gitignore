@@ -25,3 +25,5 @@ dist-ssr
 
 # nix
 .npmrc
+.devtools-oxc
+.vitest/
