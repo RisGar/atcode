@@ -4,7 +4,7 @@ const SOURCE =
   "https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml";
 const OUTPUTS = [
   new URL("../src/lib/language-colors.ts", import.meta.url),
-  new URL("../../workers/stats/src/language-colors.ts", import.meta.url),
+  new URL("../../stats/src/language-colors.ts", import.meta.url),
 ];
 
 const response = await fetch(SOURCE);
@@ -68,5 +68,5 @@ for (const output of OUTPUTS) {
   await writeFile(output, contents);
 }
 console.log(
-  `Wrote ${count} language colors to web/src/lib/language-colors.ts and workers/stats/src/language-colors.ts`,
+  `Wrote ${count} language colors to web/src/lib/language-colors.ts and stats/src/language-colors.ts`,
 );

@@ -67,6 +67,7 @@
   );
   const activeDays = $derived(summaries.length);
   const dailyAverage = $derived(activeDays > 0 ? Math.round(totalSeconds / activeDays) : 0);
+
   const languageStats = $derived(
     aggregate(
       summaries.flatMap((day) =>
@@ -104,7 +105,7 @@
 </script>
 
 <svelte:head>
-  <title>atcode — coding stats</title>
+  <title>atcode // coding stats</title>
 </svelte:head>
 
 <main class="min-h-screen bg-background">
@@ -112,11 +113,11 @@
     <header class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div class="space-y-1">
         <div class="flex items-center gap-2">
-          <Badge variant="secondary">ATProto</Badge>
+          <Badge variant="secondary">ATProto Lexicon</Badge>
           <span class="text-muted-foreground text-xs">{collection}</span>
         </div>
         <h1 class="text-3xl font-semibold tracking-tight">Coding stats</h1>
-        <p class="text-muted-foreground text-sm">Daily coding activity published to your PDS.</p>
+        <p class="text-muted-foreground text-sm">coding activity published to your PDS</p>
       </div>
 
       <form

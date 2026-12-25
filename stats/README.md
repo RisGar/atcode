@@ -10,7 +10,7 @@ for manual deploys, generate the gitignored language colours first:
 
 ```bash
 cd web && node scripts/gen-languages.ts
-cd ../workers/stats
+cd ../stats
 npx wrangler login
 npx wrangler deploy
 ```

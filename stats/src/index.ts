@@ -5,6 +5,7 @@ import { LANGUAGE_COLOURS } from "./language-colors";
 const COLLECTION = "org.rishab.atcode.dailySummary";
 const MAX_PAGES = 45;
 const CACHE_SECONDS = 300;
+const SVG_HEADERS = { "content-type": "image/svg+xml; charset=utf-8" };
 
 interface AtprotoIdentity {
   did?: string;
@@ -46,7 +47,7 @@ export default {
       return new Response(renderErrorSvg("missing handle parameter"), {
         status: 400,
         headers: {
-          "content-type": "image/svg+xml; charset=utf-8",
+          ...SVG_HEADERS,
           "cache-control": "no-store",
         },
       });
@@ -66,7 +67,7 @@ export default {
       const summaries = await listSummaries(identity.did, identity.pds);
       const response = new Response(renderSvg(summaries), {
         headers: {
-          "content-type": "image/svg+xml; charset=utf-8",
+          ...SVG_HEADERS,
           "cache-control": `public, max-age=${CACHE_SECONDS}, s-maxage=${CACHE_SECONDS}, stale-while-revalidate=600`,
         },
       });
@@ -78,7 +79,7 @@ export default {
       return new Response(renderErrorSvg("atcode stats are temporarily unavailable"), {
         status: 200,
         headers: {
-          "content-type": "image/svg+xml; charset=utf-8",
+          ...SVG_HEADERS,
           "cache-control": "no-store",
         },
       });
@@ -226,7 +227,7 @@ function renderSvg(summaries: DailySummary[]): string {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="atcode languages over all time">
   <style>
-    text { font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    text { font-family: sans-serif; }
     .bg { fill: #ffffff; stroke: #e7e4e7; stroke-opacity: 1; }
     .fg, .lang, .small { fill: #0c090c; }
     .muted { fill: #79697b; }
@@ -266,7 +267,7 @@ function renderErrorSvg(message: string): string {
   <style>
     .bg { fill: #ffffff; stroke: #e7e4e7; }
     .muted { fill: #79697b; }
-    text { font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    text { font-family: sans-serif; }
     @media (prefers-color-scheme: dark) {
       .bg { fill: #1d161e; stroke: #ffffff; stroke-opacity: 0.1; }
       .muted { fill: #a89ea9; }

@@ -14,5 +14,5 @@ steps:
     command: |
       export PATH="$HOME/.nix-profile/bin:$PATH"
       node web/scripts/gen-languages.ts
-      cd workers/stats
+      cd stats
       wrangler deploy
