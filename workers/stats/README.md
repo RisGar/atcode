@@ -1,25 +1,24 @@
 # atcode-stats worker
 
-Cloudflare Worker that renders the coding-stats SVG card from your PDS records.
+cloudflare Worker that renders the coding-stats SVG card from PDS records
 
-## Deploy (free plan)
+## deploy
 
 ```bash
-cd workers/stats
-npx wrangler@latest login
-npx wrangler@latest deploy
+npx wrangler login
+npx wrangler deploy
 ```
 
-After deploy, Cloudflare prints a `https://atcode-stats.<subdomain>.workers.dev` URL, plus `https://stats.atcode.rishab.org` once the custom domain is configured.
+## use
 
-Use it in your GitHub profile README:
+for markdown, e.g. github profile README:
 
 ```md
-[![atcode coding stats](https://stats.atcode.rishab.org/?handle=rishab-garg.de)](https://atcode.rishab.org/?handle=rishab-garg.de)
+[![atcode coding stats](https://stats.atcode.rishab.org/?handle=<alice.bsky.social>)](https://atcode.rishab.org/?handle=<alice.bsky.social>)
 ```
 
-Query params:
+## query params
 
-- `handle` — ATProto handle to fetch (defaults to `rishab-garg.de`)
+- `handle` — ATProto handle to fetch (required)
 
-Responses are cached for 5 minutes using Cloudflare's Cache API.
+responses are cached for 5 minutes using Cloudflare's Cache API.
