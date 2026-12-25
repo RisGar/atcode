@@ -113,7 +113,7 @@
       <div class="space-y-1">
         <div class="flex items-center gap-2">
           <Badge variant="secondary">ATProto</Badge>
-          <span class="text-muted-foreground font-mono text-xs">{collection}</span>
+          <span class="text-muted-foreground text-xs">{collection}</span>
         </div>
         <h1 class="text-3xl font-semibold tracking-tight">Coding stats</h1>
         <p class="text-muted-foreground text-sm">Daily coding activity published to your PDS.</p>
