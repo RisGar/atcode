@@ -12,6 +12,14 @@ function summary(day: string): DailySummary {
   };
 }
 
+function callUrl(call: unknown[] | undefined): URL {
+  const input = call?.[0];
+  if (typeof input !== "string" && !(input instanceof URL)) {
+    throw new Error("expected fetch to be called with a string or URL");
+  }
+  return new URL(input);
+}
+
 function jsonResponse(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -36,7 +44,7 @@ describe("resolveHandle", () => {
     const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(jsonResponse(identity));
 
     await expect(resolveHandle("rishab.example")).resolves.toEqual(identity);
-    const url = new URL(String(fetchMock.mock.calls[0]?.[0]));
+    const url = callUrl(fetchMock.mock.calls[0]);
     expect(url.searchParams.get("identifier")).toBe("rishab.example");
   });
 
@@ -63,13 +71,13 @@ describe("getSummaries", () => {
     expect(out.map((s) => s.day)).toEqual(["2024-03-04", "2024-03-05"]);
     expect(fetchMock).toHaveBeenCalledTimes(2);
 
-    const first = new URL(String(fetchMock.mock.calls[0]?.[0]));
+    const first = callUrl(fetchMock.mock.calls[0]);
     expect(first.pathname).toBe("/xrpc/com.atproto.repo.listRecords");
     expect(first.searchParams.get("repo")).toBe("did:plc:abc");
     expect(first.searchParams.get("collection")).toBe(collection);
     expect(first.searchParams.get("cursor")).toBeNull();
 
-    const second = new URL(String(fetchMock.mock.calls[1]?.[0]));
+    const second = callUrl(fetchMock.mock.calls[1]);
     expect(second.searchParams.get("cursor")).toBe("next");
   });
 

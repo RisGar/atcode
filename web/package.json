@@ -7,7 +7,7 @@
     "dev": "vp dev",
     "build": "vp build",
     "preview": "vp preview",
-    "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
+    "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json && vp check",
     "gen:languages": "node scripts/gen-languages.ts",
     "fmt": "vp fmt",
     "fmt:check": "vp fmt --check",

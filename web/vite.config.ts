@@ -14,7 +14,8 @@ export default defineConfig(({ mode }) => ({
       "vite-plus/vitest-matcher-types": "error",
     },
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
-    options: { typeAware: true, typeCheck: true },
+    // tsrs-lint can't resolve .svelte exports; svelte-check covers types
+    options: { typeAware: true, typeCheck: false },
   },
   // devtools needs ports, skip under vitest
   devtools:
