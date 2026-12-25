@@ -1,6 +1,5 @@
 /// <reference path="../worker-configuration.d.ts" />
 
-const DEFAULT_HANDLE = "rishab-garg.de";
 const COLLECTION = "org.rishab.atcode.dailySummary";
 const MAX_PAGES = 45;
 const CACHE_SECONDS = 300;
@@ -40,7 +39,16 @@ export default {
     }
 
     const url = new URL(request.url);
-    const handle = (url.searchParams.get("handle") || DEFAULT_HANDLE).trim();
+    const handle = (url.searchParams.get("handle") || "").trim();
+    if (!handle) {
+      return new Response(renderErrorSvg("missing handle parameter"), {
+        status: 400,
+        headers: {
+          "content-type": "image/svg+xml; charset=utf-8",
+          "cache-control": "no-store",
+        },
+      });
+    }
 
     const cache = caches.default;
     const cacheKey = new Request(url.toString(), { method: "GET" });
@@ -65,7 +73,7 @@ export default {
       return response;
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorSvg(), {
+      return new Response(renderErrorSvg("atcode stats are temporarily unavailable"), {
         status: 200,
         headers: {
           "content-type": "image/svg+xml; charset=utf-8",
@@ -246,7 +254,7 @@ function renderSvg(summaries: DailySummary[]): string {
 </svg>`;
 }
 
-function renderErrorSvg(): string {
+function renderErrorSvg(message: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="100" viewBox="0 0 520 100" role="img" aria-label="atcode stats unavailable">
   <style>
     .bg { fill: #ffffff; stroke: #e7e4e7; }
@@ -258,6 +266,6 @@ function renderErrorSvg(): string {
     }
   </style>
   <rect x="1" y="1" width="518" height="98" rx="16" class="bg"/>
-  <text x="260" y="55" text-anchor="middle" class="muted" font-size="13">atcode stats are temporarily unavailable</text>
+  <text x="260" y="55" text-anchor="middle" class="muted" font-size="13">${escapeXml(message)}</text>
 </svg>`;
 }
