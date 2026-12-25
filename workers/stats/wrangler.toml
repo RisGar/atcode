@@ -1,0 +1,9 @@
+name = "atcode-stats"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+workers_dev = true
+routes = [{ pattern = "stats.atcode.rishab.org", custom_domain = true }]
+
+[observability.logs]
+enabled = true
+invocation_logs = true
