@@ -21,111 +21,16 @@
     CardTitle,
   } from "$lib/components/ui/card/index.js";
   import { Input } from "$lib/components/ui/input/index.js";
-
-  type AtprotoIdentityStrict = {
-    did: `did:${"plc" | "web"}:${string}`;
-    handle: `${string}.${string}`;
-    pds: `https://${string}`;
-    signing_key: `z${string}`;
-  };
-
-  type DailySummaryEntry = {
-    lang: string;
-    project: string;
-    durationSeconds: number;
-    heartbeatCount: number;
-  };
-
-  type DailySummary = {
-    $type: "org.rishab.atcode.dailySummary";
-    day: string;
-    totalDurationSeconds: number;
-    entries: DailySummaryEntry[];
-    updatedAt: string;
-  };
-
-  type AggregateStat = {
-    name: string;
-    seconds: number;
-    heartbeats: number;
-  };
-
-  const collection = "org.rishab.atcode.dailySummary";
+  import { collection, getSummaries, resolveHandle } from "$lib/atproto";
+  import { formatCount, formatDay, formatDuration } from "$lib/format";
+  import { languageColour } from "$lib/language";
+  import { aggregate } from "$lib/stats";
+  import type { DailySummary } from "$lib/types";
 
   let handle = $state("");
   let summaries = $state<DailySummary[]>([]);
   let loading = $state(false);
   let error = $state("");
-
-  function formatDuration(seconds: number) {
-    if (seconds < 60) return `${seconds}s`;
-    const hours = Math.floor(seconds / 3600);
-    const minutes = Math.floor((seconds % 3600) / 60);
-    return hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
-  }
-
-  function formatCount(value: number) {
-    return new Intl.NumberFormat().format(value);
-  }
-
-  function formatDay(day: string) {
-    const date = new Date(`${day}T00:00:00Z`);
-    if (Number.isNaN(date.getTime())) return day;
-    return date.toLocaleDateString(undefined, {
-      weekday: "short",
-      month: "short",
-      day: "numeric",
-      timeZone: "UTC",
-    });
-  }
-
-  function aggregate(
-    entries: { name: string; seconds: number; heartbeats: number }[],
-  ): AggregateStat[] {
-    const totals = new Map<string, { seconds: number; heartbeats: number }>();
-    for (const entry of entries) {
-      const current = totals.get(entry.name) ?? { seconds: 0, heartbeats: 0 };
-      current.seconds += entry.seconds;
-      current.heartbeats += entry.heartbeats;
-      totals.set(entry.name, current);
-    }
-    return [...totals.entries()]
-      .map(([name, value]) => ({ name, ...value }))
-      .sort((a, b) => b.seconds - a.seconds);
-  }
-
-  async function resolveHandle(handle: string) {
-    const res = await fetch(
-      `https://slingshot.microcosm.blue/xrpc/com.bad-example.identity.resolveMiniDoc?identifier=${handle}`,
-    );
-    if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
-    return (await res.json()) as AtprotoIdentityStrict;
-  }
-
-  async function getSummaries(
-    did: AtprotoIdentityStrict["did"],
-    pds: AtprotoIdentityStrict["pds"],
-  ) {
-    const allSummaries: DailySummary[] = [];
-    let cursor: string | undefined;
-
-    do {
-      const url = new URL(`${pds}/xrpc/com.atproto.repo.listRecords`);
-      url.searchParams.set("repo", did);
-      url.searchParams.set("collection", collection);
-      url.searchParams.set("limit", "100");
-      if (cursor) url.searchParams.set("cursor", cursor);
-
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
-      const data = await res.json();
-
-      allSummaries.push(...data.records.map((r: { value: DailySummary }) => r.value));
-      cursor = data.cursor;
-    } while (cursor);
-
-    return allSummaries;
-  }
 
   async function loadSummaries() {
     const input = handle.trim();
@@ -196,10 +101,6 @@
       void loadSummaries();
     }
   });
-
-  import { LANGUAGE_COLOURS, LANGUAGE_COLOUR_FALLBACK } from "$lib/language-colors";
-  const languageColour = (name: string) =>
-    LANGUAGE_COLOURS[name] ?? LANGUAGE_COLOURS[name.toLowerCase()] ?? LANGUAGE_COLOUR_FALLBACK;
 </script>
 
 <svelte:head>
