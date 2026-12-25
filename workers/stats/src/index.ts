@@ -1,5 +1,7 @@
 /// <reference path="../worker-configuration.d.ts" />
 
+import { LANGUAGE_COLOURS } from "./language-colors";
+
 const COLLECTION = "org.rishab.atcode.dailySummary";
 const MAX_PAGES = 45;
 const CACHE_SECONDS = 300;
@@ -179,6 +181,11 @@ function truncate(value: string, max = 18): string {
   return value.length > max ? `${value.slice(0, max - 1)}…` : value;
 }
 
+function languageFill(name: string): string {
+  const colour = LANGUAGE_COLOURS[name.toLowerCase()];
+  return colour ? ` style="fill:${escapeXml(colour)}"` : "";
+}
+
 function renderSvg(summaries: DailySummary[]): string {
   const { totalSeconds, activeDays, entries, lastDay, languages } = computeStats(summaries);
   const TOP_LANGUAGES = 10;
@@ -202,7 +209,7 @@ function renderSvg(summaries: DailySummary[]): string {
   <text x="32" y="${y}" class="lang">${escapeXml(truncate(name))}</text>
   <text x="488" y="${y}" text-anchor="end" class="small">${formatDuration(seconds)} · ${percent}%</text>
   <rect x="32" y="${y + 8}" width="456" height="6" rx="3" class="track"/>
-  <rect x="32" y="${y + 8}" width="${barWidth.toFixed(1)}" height="6" rx="3" class="bar"/>`;
+  <rect x="32" y="${y + 8}" width="${barWidth.toFixed(1)}" height="6" rx="3" class="bar"${languageFill(name)}/>`;
     })
     .join("");
 
