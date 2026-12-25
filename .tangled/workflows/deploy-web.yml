@@ -19,6 +19,7 @@ steps:
       export PATH="$HOME/.nix-profile/bin:$PATH"
       cd web
       npm ci
+      node scripts/gen-languages.ts
       npm run build
   - name: deploy
     command: |

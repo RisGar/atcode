@@ -47,6 +47,7 @@
             rust-analyzer
             sqlite
             nodejs_24
+            wrangler
           ];
           nativeBuildInputs = [ pkgs.importNpmLock.hooks.linkNodeModulesHook ];
 

@@ -1,0 +1,18 @@
+when:
+  - event: push
+    branch: main
+
+engine: microvm
+image: nixos
+
+dependencies:
+  - nodejs_24
+  - wrangler
+
+steps:
+  - name: deploy
+    command: |
+      export PATH="$HOME/.nix-profile/bin:$PATH"
+      node web/scripts/gen-languages.ts
+      cd workers/stats
+      wrangler deploy

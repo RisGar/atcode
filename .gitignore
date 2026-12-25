@@ -4,3 +4,5 @@
 /target
 .reasonix/
 /web/node_modules
+/web/src/lib/language-colors.ts
+/workers/stats/src/language-colors.ts

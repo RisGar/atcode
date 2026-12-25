@@ -4,7 +4,13 @@ cloudflare Worker that renders the coding-stats SVG card from PDS records
 
 ## deploy
 
+deployed automatically by `.tangled/workflows/deploy-stats.yml` on push to main.
+
+for manual deploys, generate the gitignored language colours first:
+
 ```bash
+cd web && node scripts/gen-languages.ts
+cd ../workers/stats
 npx wrangler login
 npx wrangler deploy
 ```
